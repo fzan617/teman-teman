@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sahabat Metal - Persahabatan dengan Attitude!</title>
+    <style>
+        /* Reset dan Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d1b1b 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Header Styles */
+        .header {
+            background: linear-gradient(to right, #8B0000, #4a0000);
+            padding: 20px;
+            text-align: center;
+            border-bottom: 5px solid #ff4500;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.7);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.1"><path d="M20,20 L80,20 L80,80 L20,80 Z" fill="none" stroke="white" stroke-width="2"/><path d="M30,30 L70,30 L70,70 L30,70 Z" fill="none" stroke="white" stroke-width="1"/></svg>');
+            opacity: 0.1;
+        }
+
+        .title {
+            font-size: 3.5rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 3px 3px 0 #000, 6px 6px 0 #ff4500;
+            margin-bottom: 10px;
+            font-weight: 900;
+            color: #fff;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 0 #000;
+            color: #ffa500;
+        }
+
+        /* Navigation */
+        .nav {
+            display: flex;
+            justify-content: center;
+            background: #2d1b1b;
+            padding: 15px;
+            border-bottom: 3px solid #ff4500;
+        }
+
+        .nav-btn {
+            background: linear-gradient(to bottom, #8B0000, #4a0000);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            margin: 0 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 0 #3a0000;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #3a0000;
+            background: linear-gradient(to bottom, #a00, #600);
+        }
+
+        .nav-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #3a0000;
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(to bottom, #ff4500, #cc3700);
+            box-shadow: 0 4px 0 #992700;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        /* Section Styles */
+        .section {
+            display: none;
+            background: rgba(40, 20, 20, 0.8);
+            border: 2px solid #ff4500;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.05"><path d="M20,20 L80,20 L80,80 L20,80 Z" fill="none" stroke="white" stroke-width="2"/></svg>');
+            pointer-events: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: #ffa500;
+            text-shadow: 2px 2px 0 #000;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #ff4500;
+            padding-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #ffa500;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid #ff4500;
+            border-radius: 5px;
+            color: white;
+            font-size: 1rem;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #ffa500;
+            box-shadow: 0 0 10px rgba(255, 165, 0, 0.5);
+        }
+
+        .btn {
+            background: linear-gradient(to bottom, #ff4500, #cc3700);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 0 #992700;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #992700;
+            background: linear-gradient(to bottom, #ff5500, #dd3f00);
+        }
+
+        .btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #992700;
+        }
+
+        /* Card Styles */
+        .card {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid #ff4500;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: #ff4500;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            color: #ffa500;
+            margin-bottom: 10px;
+        }
+
+        .card-info {
+            margin-bottom: 5px;
+        }
+
+        .level-bar {
+            height: 10px;
+            background: #333;
+            border-radius: 5px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+
+        .level-fill {
+            height: 100%;
+            background: linear-gradient(to right, #ff4500, #ffa500);
+            border-radius: 5px;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background: #2d1b1b;
+            border-top: 3px solid #ff4500;
+            margin-top: 40px;
+            color: #ffa500;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.5rem;
+            }
+            
+            .nav {
+                flex-wrap: wrap;
+            }
+            
+            .nav-btn {
+                margin: 5px;
+                flex: 1;
+                min-width: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <h1 class="title">Sahabat Metal</h1>
+        <p class="subtitle">Persahabatan dengan Attitude!</p>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <button class="nav-btn active" data-section="tambah">Tambah Sahabat</button>
+        <button class="nav-btn" data-section="daftar">Daftar Sahabat</button>
+        <button class="nav-btn" data-section="kenangan">Kenangan Epic</button>
+        <button class="nav-btn" data-section="quotes">Quotes Metal</button>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Tambah Sahabat Section -->
+        <section id="tambah" class="section active">
+            <h2 class="section-title">Tambah Sahabat Baru</h2>
+            <form id="form-sahabat">
+                <div class="form-group">
+                    <label class="form-label" for="nama">Nama Sahabat</label>
+                    <input type="text" id="nama" class="form-input" placeholder="Masukkan nama sahabat" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="level">Level Persahabatan (1-100)</label>
+                    <input type="range" id="level" class="form-input" min="1" max="100" value="50">
+                    <span id="level-value">50</span>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="spesialisasi">Spesialisasi</label>
+                    <input type="text" id="spesialisasi" class="form-input" placeholder="Contoh: Backup, Nongkrong, Curhat" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="kekuatan">Kekuatan Khusus</label>
+                    <input type="text" id="kekuatan" class="form-input" placeholder="Contoh: Selalu ada saat dibutuhkan" required>
+                </div>
+                <button type="submit" class="btn">Tambah Sahabat Metal!</button>
+            </form>
+        </section>
+
+        <!-- Daftar Sahabat Section -->
+        <section id="daftar" class="section">
+            <h2 class="section-title">Daftar Sahabat Metal</h2>
+            <div id="daftar-sahabat">
+                <!-- Data sahabat akan ditampilkan di sini -->
+            </div>
+        </section>
+
+        <!-- Kenangan Section -->
+        <section id="kenangan" class="section">
+            <h2 class="section-title">Kenangan Epic</h2>
+            <form id="form-kenangan">
+                <div class="form-group">
+                    <label class="form-label" for="sahabat-kenangan">Pilih Sahabat</label>
+                    <select id="sahabat-kenangan" class="form-input" required>
+                        <option value="">-- Pilih Sahabat --</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="deskripsi">Deskripsi Kenangan</label>
+                    <textarea id="deskripsi" class="form-input" rows="4" placeholder="Ceritakan kenangan epic dengan sahabatmu" required></textarea>
+                </div>
+                <button type="submit" class="btn">Tambah Kenangan!</button>
+            </form>
+            <div id="daftar-kenangan" style="margin-top: 30px;">
+                <!-- Daftar kenangan akan ditampilkan di sini -->
+            </div>
+        </section>
+
+        <!-- Quotes Section -->
+        <section id="quotes" class="section">
+            <h2 class="section-title">Quotes Metal Persahabatan</h2>
+            <div class="card">
+                <p id="quote-text">"Sahabat sejati adalah armor pelindung di medan perang kehidupan!"</p>
+                <button id="next-quote" class="btn" style="margin-top: 15px;">Quote Lainnya</button>
+            </div>
+            <h3 class="section-title" style="margin-top: 30px; font-size: 1.5rem;">Tambah Quote Baru</h3>
+            <form id="form-quote">
+                <div class="form-group">
+                    <label class="form-label" for="quote-baru">Quote Baru</label>
+                    <textarea id="quote-baru" class="form-input" rows="3" placeholder="Tulis quote metal tentang persahabatan" required></textarea>
+                </div>
+                <button type="submit" class="btn">Tambah Quote!</button>
+            </form>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Sahabat Metal &copy; 2023 - Persahabatan dengan Attitude!</p>
+    </footer>
+
+    <script>
+        // Data aplikasi
+        let sahabat = JSON.parse(localStorage.getItem('sahabat')) || [];
+        let kenangan = JSON.parse(localStorage.getItem('kenangan')) || [];
+        let quotes = JSON.parse(localStorage.getItem('quotes')) || [
+            "Sahabat sejati adalah yang tetap ada ketika dunia berbalik meninggalkanmu!",
+            "Persahabatan bukan tentang seberapa lama, tapi seberapa dalam!",
+            "Sahabat yang baik adalah armor pelindung di medan perang kehidupan!",
+            "True friends don't judge, they just have your back!",
+            "Brother from another mother, sister from another mister!",
+            "Sahabat: keluarga yang kita pilih sendiri!"
+        ];
+
+        // Simpan data ke localStorage
+        function simpanData() {
+            localStorage.setItem('sahabat', JSON.stringify(sahabat));
+            localStorage.setItem('kenangan', JSON.stringify(kenangan));
+            localStorage.setItem('quotes', JSON.stringify(quotes));
+        }
+
+        // Navigasi antar section
+        document.querySelectorAll('.nav-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                // Hapus kelas active dari semua button
+                document.querySelectorAll('.nav-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                
+                // Tambah kelas active ke button yang diklik
+                this.classList.add('active');
+                
+                // Sembunyikan semua section
+                document.querySelectorAll('.section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                // Tampilkan section yang sesuai
+                const sectionId = this.getAttribute('data-section');
+                document.getElementById(sectionId).classList.add('active');
+            });
+        });
+
+        // Form tambah sahabat
+        document.getElementById('form-sahabat').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const nama = document.getElementById('nama').value;
+            const level = document.getElementById('level').value;
+            const spesialisasi = document.getElementById('spesialisasi').value;
+            const kekuatan = document.getElementById('kekuatan').value;
+            
+            const sahabatBaru = {
+                id: Date.now(),
+                nama,
+                level,
+                spesialisasi,
+                kekuatan
+            };
+            
+            sahabat.push(sahabatBaru);
+            simpanData();
+            
+            // Reset form
+            this.reset();
+            document.getElementById('level-value').textContent = '50';
+            
+            // Tampilkan pesan sukses
+            alert(`${nama} berhasil ditambahkan sebagai SAHABAT METAL!`);
+        });
+
+        // Update level value saat slider digerakkan
+        document.getElementById('level').addEventListener('input', function() {
+            document.getElementById('level-value').textContent = this.value;
+        });
+
+        // Tampilkan daftar sahabat
+        function tampilkanDaftarSahabat() {
+            const container = document.getElementById('daftar-sahabat');
+            
+            if (sahabat.length === 0) {
+                container.innerHTML = '<div class="card"><p>Belum ada sahabat yang tercatat!</p></div>';
+                return;
+            }
+            
+            container.innerHTML = sahabat.map(s => `
+                <div class="card">
+                    <h3 class="card-title">${s.nama}</h3>
+                    <p class="card-info"><strong>Level Persahabatan:</strong> ${s.level}/100</p>
+                    <div class="level-bar">
+                        <div class="level-fill" style="width: ${s.level}%"></div>
+                    </div>
+                    <p class="card-info"><strong>Spesialisasi:</strong> ${s.spesialisasi}</p>
+                    <p class="card-info"><strong>Kekuatan Khusus:</strong> ${s.kekuatan}</p>
+                    <button class="btn" onclick="hapusSahabat(${s.id})" style="margin-top: 10px;">Hapus</button>
+                </div>
+            `).join('');
+        }
+
+        // Hapus sahabat
+        function hapusSahabat(id) {
+            if (confirm('Yakin ingin menghapus sahabat ini?')) {
+                sahabat = sahabat.filter(s => s.id !== id);
+                // Juga hapus kenangan yang terkait dengan sahabat ini
+                kenangan = kenangan.filter(k => k.sahabatId !== id);
+                simpanData();
+                tampilkanDaftarSahabat();
+                isiDropdownSahabat();
+                tampilkanDaftarKenangan();
+            }
+        }
+
+        // Isi dropdown sahabat untuk form kenangan
+        function isiDropdownSahabat() {
+            const dropdown = document.getElementById('sahabat-kenangan');
+            dropdown.innerHTML = '<option value="">-- Pilih Sahabat --</option>';
+            
+            sahabat.forEach(s => {
+                const option = document.createElement('option');
+                option.value = s.id;
+                option.textContent = s.nama;
+                dropdown.appendChild(option);
+            });
+        }
+
+        // Form tambah kenangan
+        document.getElementById('form-kenangan').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const sahabatId = parseInt(document.getElementById('sahabat-kenangan').value);
+            const deskripsi = document.getElementById('deskripsi').value;
+            
+            if (!sahabatId) {
+                alert('Pilih sahabat terlebih dahulu!');
+                return;
+            }
+            
+            const sahabatDipilih = sahabat.find(s => s.id === sahabatId);
+            
+            const kenanganBaru = {
+                id: Date.now(),
+                sahabatId,
+                sahabatNama: sahabatDipilih.nama,
+                deskripsi,
+                tanggal: new Date().toLocaleDateString('id-ID')
+            };
+            
+            kenangan.push(kenanganBaru);
+            simpanData();
+            
+            // Reset form
+            this.reset();
+            
+            // Tampilkan daftar kenangan
+            tampilkanDaftarKenangan();
+            
+            alert('Kenangan epic berhasil ditambahkan!');
+        });
+
+        // Tampilkan daftar kenangan
+        function tampilkanDaftarKenangan() {
+            const container = document.getElementById('daftar-kenangan');
+            
+            if (kenangan.length === 0) {
+                container.innerHTML = '<div class="card"><p>Belum ada kenangan yang tercatat!</p></div>';
+                return;
+            }
+            
+            // Urutkan kenangan dari yang terbaru
+            const kenanganTerurut = kenangan.slice().reverse();
+            
+            container.innerHTML = kenanganTerurut.map(k => `
+                <div class="card">
+                    <h3 class="card-title">Dengan: ${k.sahabatNama}</h3>
+                    <p class="card-info"><strong>Tanggal:</strong> ${k.tanggal}</p>
+                    <p class="card-info">${k.deskripsi}</p>
+                    <button class="btn" onclick="hapusKenangan(${k.id})" style="margin-top: 10px;">Hapus</button>
+                </div>
+            `).join('');
+        }
+
+        // Hapus kenangan
+        function hapusKenangan(id) {
+            if (confirm('Yakin ingin menghapus kenangan ini?')) {
+                kenangan = kenangan.filter(k => k.id !== id);
+                simpanData();
+                tampilkanDaftarKenangan();
+            }
+        }
+
+        // Quotes functionality
+        function tampilkanQuoteAcak() {
+            const quoteText = document.getElementById('quote-text');
+            const randomIndex = Math.floor(Math.random() * quotes.length);
+            quoteText.textContent = `"${quotes[randomIndex]}"`;
+        }
+
+        document.getElementById('next-quote').addEventListener('click', tampilkanQuoteAcak);
+
+        // Form tambah quote
+        document.getElementById('form-quote').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const quoteBaru = document.getElementById('quote-baru').value.trim();
+            
+            if (quoteBaru) {
+                quotes.push(quoteBaru);
+                simpanData();
+                this.reset();
+                alert('Quote metal berhasil ditambahkan!');
+            }
+        });
+
+        // Inisialisasi saat halaman dimuat
+        window.addEventListener('DOMContentLoaded', function() {
+            tampilkanDaftarSahabat();
+            isiDropdownSahabat();
+            tampilkanDaftarKenangan();
+            tampilkanQuoteAcak();
+        });
+    </script>
+</body>
+</html>
